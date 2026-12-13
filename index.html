@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithya Premjith — 3D Artist & Technical Artist</title>
+    
+    <!-- Google Fonts: Inter for UI, JetBrains Mono for technical specs/budgets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0a0a0c',
+                        charcoal: '#121216',
+                        slateDark: '#1a1a20',
+                        accent: '#38bdf8', // Subtle Technical Cyan
+                        accentMuted: 'rgba(56, 189, 248, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-obsidian text-zinc-200 font-sans antialiased selection:bg-accent/30 selection:text-white">
+
+    <!-- =====================================================================
+         CUSTOMIZATION GUIDE FOR GITHUB PAGES:
+         1. Search for "USER CONFIG" in the <script> section at the bottom to 
+            easily update your Name, Email, Social Links, and Portfolio Projects.
+         2. Replace placeholder image URLs with relative paths to your renders 
+            in your GitHub repo (e.g., "./assets/renders/project-01.jpg").
+         3. Rename this file to `index.html` and push to your GitHub repo!
+    ====================================================================== -->
+
+    <!-- STICKY NAVIGATION HEADER -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-obsidian/80 border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            
+            <!-- Brand / Monogram & Title -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div id="nav-monogram" class="w-9 h-9 rounded-lg bg-slateDark border border-zinc-700/80 flex items-center justify-center font-mono font-semibold text-sm text-accent group-hover:border-accent/60 group-hover:bg-accentMuted transition-all duration-200">
+                    AV
+                </div>
+                <div class="flex flex-col">
+                    <span id="nav-name" class="text-sm font-semibold tracking-tight text-zinc-100 group-hover:text-white transition-colors">
+                        Adithya Premjith
+                    </span>
+                    <span id="nav-role" class="text-xs font-mono text-zinc-400">
+                        3D Artist & Technical Artist
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation & Socials -->
+            <div class="hidden md:flex items-center gap-8">
+                <nav class="flex items-center gap-6 text-sm font-medium text-zinc-400">
+                    <a href="#work" class="hover:text-zinc-100 transition-colors">Work</a>
+                    <a href="#about" class="hover:text-zinc-100 transition-colors">About & Pipeline</a>
+                    <a href="#contact" class="hover:text-zinc-100 transition-colors">Contact</a>
+                </nav>
+
+                <div class="h-4 w-px bg-zinc-800"></div>
+
+                <!-- Social Icons -->
+                <div class="flex items-center gap-3">
+                    <!-- ArtStation -->
+                    <a id="header-artstation" href="https://www.artstation.com" target="_blank" rel="noopener noreferrer" aria-label="ArtStation" class="p-2 rounded-lg text-zinc-400 hover:text-accent hover:bg-slateDark transition-all" title="ArtStation">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M1.77 16.88L3.7 20.2c.38.66 1.08 1.07 1.84 1.07h12.28l-2.54-4.39H1.77zm20.41-.04c0-.43-.13-.84-.36-1.2L14.54 3.03a2.13 2.13 0 00-1.84-1.06H9.03l11.09 19.2 1.7-2.94c.23-.4.36-.85.36-1.39zM11.12 13.5L7.18 6.68 3.24 13.5h7.88z"/></svg>
+                    </a>
+                    <!-- GitHub -->
+                    <a id="header-github" href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-slateDark transition-all" title="GitHub">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    </a>
+                    <!-- LinkedIn -->
+                    <a id="header-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg text-zinc-400 hover:text-accent hover:bg-slateDark transition-all" title="LinkedIn">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-zinc-400 hover:text-white hover:bg-slateDark focus:outline-none">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-zinc-800 px-4 pt-2 pb-5 space-y-3">
+            <a href="#work" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-slateDark hover:text-white">Work</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-slateDark hover:text-white">About & Pipeline</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:bg-slateDark hover:text-white">Contact</a>
+            <div class="pt-2 border-t border-zinc-800 flex items-center gap-4 px-3">
+                <a id="mobile-artstation" href="https://www.artstation.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-zinc-400 hover:text-accent">ArtStation ↗</a>
+                <a id="mobile-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-zinc-400 hover:text-white">GitHub ↗</a>
+                <a id="mobile-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-zinc-400 hover:text-accent">LinkedIn ↗</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="relative overflow-hidden border-b border-zinc-800/70">
+            <!-- Subtle Ambient Background Grid -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f1f26_1px,transparent_1px),linear-gradient(to_bottom,#1f1f26_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slateDark border border-zinc-800 text-xs font-mono text-zinc-300 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Available for Studio Roles & Freelance</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15] mb-5">
+                        Crafting <span class="text-transparent bg-clip-text bg-gradient-to-r from-zinc-100 via-zinc-300 to-accent">real-time 3D environments</span>, custom shaders, and game-ready assets.
+                    </h1>
+                    
+                    <p id="hero-bio" class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-8 max-w-2xl">
+                        Bridging artistic world-building with technical performance. Specializing in modular architecture, physically based trim sheets, HLSL/node-based shaders, and frame-budget optimization for Unreal Engine 5 and Unity.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <a href="#work" class="px-5 py-3 rounded-lg bg-zinc-100 text-obsidian font-medium text-sm hover:bg-white transition-colors">
+                            Explore Selected Work
+                        </a>
+                        <a id="hero-artstation-btn" href="https://www.artstation.com" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-slateDark border border-zinc-700/80 text-zinc-200 font-medium text-sm hover:border-zinc-500 hover:text-white transition-all flex items-center gap-2">
+                            <span>ArtStation Portfolio</span>
+                            <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO GALLERY SECTION -->
+        <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Selected Works</h2>
+                    <p class="text-sm text-zinc-400 mt-1">Click any project to inspect wireframes, polycounts, texture budgets, and shader breakdowns.</p>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="filter-container" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+                    <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-accentMuted text-accent border border-accent/40">
+                        All Projects
+                    </button>
+                    <button data-filter="environments" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-charcoal text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-200">
+                        Environments
+                    </button>
+                    <button data-filter="props" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-charcoal text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-200">
+                        Props & Trim Sheets
+                    </button>
+                    <button data-filter="shaders" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-charcoal text-zinc-400 border border-zinc-800 hover:border-zinc-700 hover:text-zinc-200">
+                        Shaders / Tech Art
+                    </button>
+                </div>
+            </div>
+
+            <!-- Responsive Portfolio Grid (Populated via JavaScript) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected dynamically from portfolioProjects array -->
+            </div>
+        </section>
+
+        <!-- ABOUT & PIPELINE SKILLS SECTION -->
+        <section id="about" class="border-t border-zinc-800/80 bg-charcoal/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Left Column: Bio & Production Philosophy -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="text-xs font-mono uppercase tracking-wider text-accent">About & Methodology</div>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                            Artistic fidelity built on clean topology and shader efficiency.
+                        </h2>
+                        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                            I focus on building scalable 3D art pipelines that empower level designers and keep real-time frame times predictable. From authoring custom multi-channel trim sheets in Substance Designer to writing vertex-driven weather shaders in Unreal Engine 5, every asset is constructed with production constraints in mind.
+                        </p>
+                        <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                            Whether working on stylized worlds or grounded brutalist architecture, I prioritize clear silhouette reads, texel density consistency, and non-destructive workflows.
+                        </p>
+                    </div>
+
+                    <!-- Right Column: Core Tools & Pipeline Specialties -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- Card 1: DCC & Engine Stack -->
+                        <div class="p-6 rounded-xl bg-charcoal border border-zinc-800/90">
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <div class="w-8 h-8 rounded-lg bg-slateDark border border-zinc-700/70 flex items-center justify-center text-accent">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                                </div>
+                                <h3 class="text-base font-semibold text-white">Core Engines & DCC</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-zinc-300 font-mono">
+                                <li class="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                                    <span>Unreal Engine 5</span>
+                                    <span class="text-xs text-zinc-500">Lumen / Nanite / HLSL</span>
+                                </li>
+                                <li class="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                                    <span>Unity (URP / HDRP)</span>
+                                    <span class="text-xs text-zinc-500">Shader Graph / C#</span>
+                                </li>
+                                <li class="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                                    <span>Autodesk Maya & Blender</span>
+                                    <span class="text-xs text-zinc-500">Sub-D / Low-Poly / UVs</span>
+                                </li>
+                                <li class="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                                    <span>Substance 3D Painter</span>
+                                    <span class="text-xs text-zinc-500">PBR / Smart Masks</span>
+                                </li>
+                                <li class="flex items-center justify-between py-1 border-b border-zinc-800/60">
+                                    <span>Substance 3D Designer</span>
+                                    <span class="text-xs text-zinc-500">Procedural Materials</span>
+                                </li>
+                                <li class="flex items-center justify-between pt-1">
+                                    <span>ZBrush & Marmoset Toolbag</span>
+                                    <span class="text-xs text-zinc-500">Sculpting & Baking</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Card 2: Technical Art & Pipeline Specialties -->
+                        <div class="p-6 rounded-xl bg-charcoal border border-zinc-800/90">
+                            <div class="flex items-center gap-2.5 mb-4">
+                                <div class="w-8 h-8 rounded-lg bg-slateDark border border-zinc-700/70 flex items-center justify-center text-accent">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                </div>
+                                <h3 class="text-base font-semibold text-white">Pipeline & Tech Art</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">PBR Texturing (ORM Packed)</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">Trim Sheets & Tileables</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">Modular Kit Design</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">Custom Master Shaders</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">GPU Lightmass & Lumen</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">Texel Density Standards</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">LODs & Draw Call Batching</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">Vertex Painting & WPO</span>
+                                <span class="px-3 py-1.5 rounded-lg bg-slateDark border border-zinc-700/60 text-xs font-mono text-zinc-200">Python / Maya Tooling</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MINIMALIST FOOTER -->
+    <footer id="contact" class="border-t border-zinc-800/80 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-white">Let's build worlds together.</h3>
+                    <p class="text-sm text-zinc-400 mt-1">Open to Environment Art, Prop Art, and Technical Art opportunities.</p>
+                </div>
+
+                <!-- One-Click Copy Email & Socials -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="copy-email-btn" type="button" class="group flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-slateDark border border-zinc-700/80 hover:border-accent/60 text-sm font-mono text-zinc-200 transition-all cursor-pointer">
+                        <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span id="footer-email-text">adithyapremjith2002@gmail.com</span>
+                        <span id="copy-badge" class="ml-1 px-1.5 py-0.5 rounded bg-zinc-800 text-[10px] text-zinc-400 group-hover:text-white transition-colors">
+                            COPY
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-zinc-800/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>© <span id="current-year">2026</span> <span id="footer-copyright-name">Adithya Premjith</span>. Hosted on GitHub Pages.</p>
+                <div class="flex items-center gap-5 font-mono">
+                    <a id="footer-artstation" href="https://www.artstation.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300 transition-colors">ArtStation</a>
+                    <a id="footer-github" href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300 transition-colors">GitHub</a>
+                    <a id="footer-linkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300 transition-colors">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         PROJECT DETAIL MODAL / LIGHTBOX
+    ====================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-sm opacity-0 transition-opacity duration-200" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <!-- Modal Backdrop Click Target -->
+        <div id="modal-backdrop" class="fixed inset-0"></div>
+
+        <!-- Modal Dialog Container -->
+        <div id="modal-panel" class="relative z-10 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-charcoal border border-zinc-700/80 shadow-2xl transform scale-95 transition-transform duration-200">
+            
+            <!-- Top Sticky Modal Header -->
+            <div class="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-charcoal/95 backdrop-blur-md border-b border-zinc-800">
+                <div class="flex items-center gap-3">
+                    <span id="modal-category-badge" class="px-2.5 py-1 rounded-md bg-accentMuted text-accent font-mono text-xs font-medium">
+                        Environments
+                    </span>
+                    <h3 id="modal-title" class="text-base sm:text-lg font-bold text-white truncate">
+                        Project Title
+                    </h3>
+                </div>
+                <button id="close-modal-btn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-slateDark transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-6">
+                
+                <!-- High-Res Render Showcase -->
+                <div class="relative rounded-xl overflow-hidden bg-obsidian border border-zinc-800 aspect-video">
+                    <img id="modal-image" src="" alt="High resolution 3D render" class="w-full h-full object-cover">
+                    <div id="modal-render-note" class="absolute bottom-3 right-3 px-2.5 py-1 rounded bg-obsidian/80 backdrop-blur-sm border border-zinc-700/70 text-[11px] font-mono text-zinc-300">
+                        Real-Time Viewport Capture
+                    </div>
+                </div>
+
+                <!-- Technical Specs Strip (Polycount, Texture Budget, Texel Density, Engine) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slateDark/70 border border-zinc-800">
+                        <div class="text-[11px] font-mono uppercase text-zinc-500">Triangle Count</div>
+                        <div id="modal-polycount" class="text-sm font-mono font-semibold text-zinc-100 mt-1">24,500 Tris</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slateDark/70 border border-zinc-800">
+                        <div class="text-[11px] font-mono uppercase text-zinc-500">Texture Budget</div>
+                        <div id="modal-textures" class="text-sm font-mono font-semibold text-zinc-100 mt-1">2x 2048px (ORM)</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slateDark/70 border border-zinc-800">
+                        <div class="text-[11px] font-mono uppercase text-zinc-500">Texel Density</div>
+                        <div id="modal-texel" class="text-sm font-mono font-semibold text-zinc-100 mt-1">10.24 px/cm</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slateDark/70 border border-zinc-800">
+                        <div class="text-[11px] font-mono uppercase text-zinc-500">Target Pipeline</div>
+                        <div id="modal-engine" class="text-sm font-mono font-semibold text-accent mt-1">Unreal Engine 5</div>
+                    </div>
+                </div>
+
+                <!-- Workflow Breakdown & Software Tags -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                    <div class="md:col-span-2 space-y-3">
+                        <h4 class="text-sm font-semibold uppercase tracking-wider text-zinc-300 font-mono">Production & Technical Breakdown</h4>
+                        <p id="modal-description" class="text-sm text-zinc-300 leading-relaxed">
+                            Detailed workflow overview goes here.
+                        </p>
+                        <ul id="modal-highlights" class="space-y-2 pt-2 text-sm text-zinc-400">
+                            <!-- Bullet points injected dynamically -->
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 font-mono mb-2.5">Software & Tools</h4>
+                            <div id="modal-software-tags" class="flex flex-wrap gap-2">
+                                <!-- Software tags injected dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a id="modal-artstation-link" href="https://www.artstation.com" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-100 hover:bg-white text-obsidian font-medium text-xs transition-colors">
+                                <span>View Breakdown on ArtStation</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT DATA & INTERACTIVITY
+    ====================================================================== -->
+    <script>
+        /**
+         * ===================================================================
+         * USER CONFIG: EDIT THIS OBJECT TO CUSTOMIZE YOUR GITHUB PAGES SITE
+         * ===================================================================
+         */
+        const USER_PROFILE = {
+            monogram: "Binary",
+            name: "Adithya Premjith",
+            role: "3D Artist & Technical Artist",
+            email: "adithyapremjith2002@gmail.com",
+            socials: {
+                artstation: "https://c_binary.artstation.com",
+                github: "https://github.com/CBinary",
+                linkedin: "https://www.linkedin.com/in/adithya-premjith/"
+            }
+        };
+
+        /**
+         * ===================================================================
+         * LOCAL RENDER SETUP FOR GITHUB PAGES (`./assets/renders/`):
+         * Export your cover/high-res renders from ArtStation and save them
+         * into a folder named `assets/renders/` next to `index.html` using
+         * these exact filenames (until then, styled placeholders display):
+         *   1. supercritical-ue5.jpg
+         *   2. lain-shading.jpg
+         *   3. alien-nostromo.jpg
+         *   4. wizard-tower.jpg
+         *   5. amp-mech.jpg
+         *   6. lycan-hypersport.jpg
+         *   7. ue4-shader-showcase.jpg
+         *   8. japanese-house-diorama.jpg
+         * ===================================================================
+         */
+        const portfolioProjects = [
+            {
+                id: "supercritical-ue5",
+                title: "SUPERCRITICAL (UE5)",
+                category: "environments",
+                categoryLabel: "Environments",
+                subtitle: "Real-time industrial reactor & containment environment built in Unreal Engine 5",
+                thumbnail: "./assets/renders/supercritical-ue5.jpg",
+                highResImage: "./assets/renders/supercritical-ue5.jpg",
+                fallbackThumb: "https://placehold.co/800x450/14161b/38bdf8?text=SUPERCRITICAL+(UE5)",
+                fallbackHighRes: "https://placehold.co/1600x900/14161b/38bdf8?text=SUPERCRITICAL+(UE5)+%E2%80%94+Real-Time+Environment",
+                renderNote: "Unreal Engine 5 • Lumen GI & Reflections • Real-Time Capture",
+                polycount: "Modular Scene",
+                textureBudget: "Trim Sheets + Tileable PBR",
+                texelDensity: "10.24 px/cm",
+                engine: "Unreal Engine 5",
+                software: ["Unreal Engine 5", "Blender", "Substance Painter", "Substance Designer"],
+                artstationUrl: "https://www.artstation.com/artwork/V2emAn",
+                description: "A real-time atmospheric environment created in Unreal Engine 5 focusing on industrial reactor architecture, volumetric lighting, and modular assembly workflows.",
+                highlights: [
+                    "Constructed modular architectural kits, piping networks, and structural framing for rapid layout iteration.",
+                    "Balanced atmospheric fog, emissive instrumentation, and Lumen global illumination for clear focal hierarchy.",
+                    "Authored PBR materials with layered surface wear, roughness variation, and decal detailing."
+                ]
+            },
+            {
+                id: "serial-experiments-lain-shading",
+                title: "Serial Experiments Lain — Experiments with Shading",
+                category: "shaders",
+                categoryLabel: "Shaders / Tech Art",
+                subtitle: "Recreating the iconic anime opening purely through procedural shaders without texturing",
+                thumbnail: "./assets/renders/lain-shading.jpg",
+                highResImage: "./assets/renders/lain-shading.jpg",
+                fallbackThumb: "https://placehold.co/800x450/11191d/34d399?text=Serial+Experiments+Lain+%E2%80%94+Pure+Shader+Study",
+                fallbackHighRes: "https://placehold.co/1600x900/11191d/34d399?text=Serial+Experiments+Lain+%E2%80%94+Stylized+Shader+Breakdown",
+                renderNote: "Non-Photorealistic Rendering (NPR) • Zero Image Textures",
+                polycount: "Stylized Scene",
+                textureBudget: "0 Image Maps (100% Procedural)",
+                texelDensity: "Procedural / Screen-Space",
+                engine: "Real-Time NPR Pipeline",
+                software: ["Blender", "Shader Nodes", "GLSL / HLSL"],
+                artstationUrl: "https://www.artstation.com/artwork/nJwBGX",
+                description: "An experimental non-photorealistic rendering (NPR) study recreating the aesthetic of the Serial Experiments Lain opening sequence using pure math-driven shaders with zero traditional image texturing.",
+                highlights: [
+                    "Achieved cel-shaded lighting bands, chromatic aberration, and CRT scanline effects entirely inside shader graphs.",
+                    "Eliminated UV-mapped albedo/roughness textures in favor of procedural noise, Fresnel, and view-angle gradients.",
+                    "Tuned high-contrast shadow thresholds and outline thickness to emulate 90s cel-animated broadcast aesthetics."
+                ]
+            },
+            {
+                id: "alien-isolation-nostromo",
+                title: "Alien Isolation — Nostromo",
+                category: "environments",
+                categoryLabel: "Environments",
+                subtitle: "Retro-futuristic sci-fi corridor inspired by the USCSS Nostromo",
+                thumbnail: "./assets/renders/alien-nostromo.jpg",
+                highResImage: "./assets/renders/alien-nostromo.jpg",
+                fallbackThumb: "https://placehold.co/800x450/16151a/38bdf8?text=Alien+Isolation+%E2%80%94+Nostromo",
+                fallbackHighRes: "https://placehold.co/1600x900/16151a/38bdf8?text=Alien+Isolation+%E2%80%94+Nostromo+Corridor",
+                renderNote: "Sci-Fi Interior Environment • Retro-Futuristic PBR",
+                polycount: "Modular Corridor",
+                textureBudget: "Trim Sheets + Unique Hero Props",
+                texelDensity: "10.24 px/cm",
+                engine: "Unreal Engine",
+                software: ["Blender", "Substance Painter", "Substance Designer", "Unreal Engine"],
+                artstationUrl: "https://www.artstation.com/artwork/OGkJa6",
+                description: "A tribute environment inspired by Creative Assembly's Alien: Isolation and Ron Cobb's 1979 industrial design, featuring padded bulkheads, CRT terminals, and claustrophobic corridor lighting.",
+                highlights: [
+                    "Recreated 70s cassette-futurism hardware including quilted wall padding, overhead ducting, and analog switchboards.",
+                    "Used tight spotlight cones, subtle volumetric haze, and cool/warm color contrast to evoke tension.",
+                    "Built repeatable corridor wall, ceiling, and floor modules with consistent grid snapping."
+                ]
+            },
+            {
+                id: "stylized-wizard-tower",
+                title: "Stylized Wizard Tower",
+                category: "environments",
+                categoryLabel: "Environments",
+                subtitle: "Whimsical hand-crafted architecture with sculpted stone, timber, and foliage",
+                thumbnail: "./assets/renders/wizard-tower.jpg",
+                highResImage: "./assets/renders/wizard-tower.jpg",
+                fallbackThumb: "https://placehold.co/800x450/141918/2dd4bf?text=Stylized+Wizard+Tower",
+                fallbackHighRes: "https://placehold.co/1600x900/141918/2dd4bf?text=Stylized+Wizard+Tower+%E2%80%94+Environment+Render",
+                renderNote: "Stylized 3D Environment • Sculpted & Textured",
+                polycount: "Stylized Diorama",
+                textureBudget: "2048px Stylized Atlases",
+                texelDensity: "8.00 px/cm",
+                engine: "Blender / Real-Time",
+                software: ["Blender", "ZBrush", "Substance Painter"],
+                artstationUrl: "https://www.artstation.com/artwork/PerzyB",
+                description: "A stylized architectural diorama featuring exaggerated silhouettes, hand-sculpted stonework, crooked timber framing, and warm glowing windows.",
+                highlights: [
+                    "Sculpted stylized stone bricks and wood grain with bold bevels to catch rim and fill lighting cleanly.",
+                    "Balanced warm interior lantern light against cool ambient twilight tones for strong silhouette readability.",
+                    "Authored painterly roughness and curvature gradients in Substance Painter."
+                ]
+            },
+            {
+                id: "avatar-amp-mech",
+                title: "Avatar A.M.P Mech",
+                category: "props",
+                categoryLabel: "Props & Trim Sheets",
+                subtitle: "Hard-surface mechanical suit modeled with articulated joints and hydraulic assemblies",
+                thumbnail: "./assets/renders/amp-mech.jpg",
+                highResImage: "./assets/renders/amp-mech.jpg",
+                fallbackThumb: "https://placehold.co/800x450/1a1715/fb923c?text=Avatar+A.M.P+Mech",
+                fallbackHighRes: "https://placehold.co/1600x900/1a1715/fb923c?text=Avatar+A.M.P+Mech+%E2%80%94+Hard-Surface+Asset",
+                renderNote: "Hard-Surface Hero Asset • Articulated Mechanical Rigging",
+                polycount: "Hero Vehicle / Mech",
+                textureBudget: "4096px PBR Texture Sets",
+                texelDensity: "20.48 px/cm",
+                engine: "Marmoset / Real-Time",
+                software: ["Blender", "Substance Painter", "Marmoset Toolbag"],
+                artstationUrl: "https://c_binary.artstation.com",
+                description: "A detailed hard-surface recreation of the Amplified Mobility Platform (A.M.P.) exoskeleton suit, emphasizing functional mechanical linkages, cockpit instrumentation, and weathered military paintwork.",
+                highlights: [
+                    "Modeled complex hydraulic pistons, limb actuators, and canopy framing with clean subdivision topology.",
+                    "Textured multi-layered industrial olive drab paint with edge chipping, hydraulic oil leaks, and stencil decals.",
+                    "Organized pivot hierarchies on shoulders, elbows, knees, and manipulators for poseability."
+                ]
+            },
+            {
+                id: "lycan-hypersport",
+                title: "Lycan Hypersport",
+                category: "props",
+                categoryLabel: "Props & Trim Sheets",
+                subtitle: "High-precision automotive hard-surface modeling with smooth Class-A body surfacing",
+                thumbnail: "./assets/renders/lycan-hypersport.jpg",
+                highResImage: "./assets/renders/lycan-hypersport.jpg",
+                fallbackThumb: "https://placehold.co/800x450/18161c/a78bfa?text=Lycan+Hypersport",
+                fallbackHighRes: "https://placehold.co/1600x900/18161c/a78bfa?text=Lycan+Hypersport+%E2%80%94+Automotive+Render",
+                renderNote: "Automotive Hard-Surface • Subdivision Topology",
+                polycount: "High-Poly Sub-D",
+                textureBudget: "Clearcoat & Carbon Fiber PBR",
+                texelDensity: "Hero Vehicle",
+                engine: "Cycles / Marmoset",
+                software: ["Blender", "Substance Painter"],
+                artstationUrl: "https://c_binary.artstation.com",
+                description: "An automotive modeling study of the W Motors Lycan HyperSport, capturing its aggressive angular bodywork, exposed carbon-fiber aero vents, and multi-spoke alloy wheels.",
+                highlights: [
+                    "Maintained tension-free quad flow across sharp body creases and fender transitions to ensure clean specular reflections.",
+                    "Modeled detailed headlight housings, brake calipers, slotted rotors, and interior cockpit silhouettes.",
+                    "Configured automotive clearcoat shaders with metallic flake and woven carbon-fiber normal maps."
+                ]
+            },
+            {
+                id: "ue4-shader-showcase",
+                title: "UE4 Post-Processing & Shader Showcase",
+                category: "shaders",
+                categoryLabel: "Shaders / Tech Art",
+                subtitle: "Real-time screen-space post-process materials, edge detection, and stylized visual filters",
+                thumbnail: "./assets/renders/ue4-shader-showcase.jpg",
+                highResImage: "./assets/renders/ue4-shader-showcase.jpg",
+                fallbackThumb: "https://placehold.co/800x450/11191d/38bdf8?text=UE4+Post-Processing+%26+Shader+Showcase",
+                fallbackHighRes: "https://placehold.co/1600x900/11191d/38bdf8?text=UE4+Post-Processing+%26+Shader+Showcase",
+                renderNote: "Unreal Engine 4 • Custom Post-Process Material Graph",
+                polycount: "N/A (Screen-Space Shader)",
+                textureBudget: "SceneDepth / CustomStencil Buffer",
+                texelDensity: "Screen-Space",
+                engine: "Unreal Engine 4",
+                software: ["Unreal Engine 4", "HLSL"],
+                artstationUrl: "https://c_binary.artstation.com",
+                description: "A technical art showcase exploring custom post-process material networks in Unreal Engine 4, leveraging SceneDepth, WorldNormal, and CustomStencil buffers to drive real-time stylized rendering passes.",
+                highlights: [
+                    "Implemented Sobel/Laplacian depth and normal-based outline detection with distance attenuation.",
+                    "Built toggleable post-process blendables for cel-shading, kuwahara/painterly filtering, and night-vision/sonar sweeps.",
+                    "Exposed artist-friendly scalar and vector parameters via Material Instances for rapid look-dev."
+                ]
+            },
+            {
+                id: "japanese-house-diorama",
+                title: "Japanese House Diorama",
+                category: "environments",
+                categoryLabel: "Environments",
+                subtitle: "Traditional wooden architecture, tiled kawara roofing, and serene exterior props",
+                thumbnail: "./assets/renders/japanese-house-diorama.jpg",
+                highResImage: "./assets/renders/japanese-house-diorama.jpg",
+                fallbackThumb: "https://placehold.co/800x450/141918/34d399?text=Japanese+House+Diorama",
+                fallbackHighRes: "https://placehold.co/1600x900/141918/34d399?text=Japanese+House+Diorama+%E2%80%94+3D+Environment",
+                renderNote: "3D Architectural Diorama • PBR Materials",
+                polycount: "Diorama Scene",
+                textureBudget: "2048px Wood, Plaster & Tile Sets",
+                texelDensity: "10.24 px/cm",
+                engine: "Blender / Real-Time",
+                software: ["Blender", "Substance Painter", "Substance Designer"],
+                artstationUrl: "https://c_binary.artstation.com",
+                description: "A compact architectural diorama depicting a traditional Japanese residence complete with timber joinery, sliding shoji screens, clay roof tiles, and surrounding foliage.",
+                highlights: [
+                    "Modeled individual interlocking kawara roof tiles and traditional engawa wooden veranda framing.",
+                    "Authored weathered cedar wood, plaster wall, and moss-accented stone materials in Substance.",
+                    "Composed soft natural daylighting to highlight architectural depth and warm interior paper-screen bounce light."
+                ]
+            }
+        ];
+
+        // ===================================================================
+        // DOM ELEMENTS & INITIALIZATION
+        // ===================================================================
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        
+        // Modal Elements
+        const modal = document.getElementById('project-modal');
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalPanel = document.getElementById('modal-panel');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        // Apply User Config on Load
+        function applyUserProfile() {
+            document.getElementById('nav-monogram').textContent = USER_PROFILE.monogram;
+            document.getElementById('nav-name').textContent = USER_PROFILE.name;
+            document.getElementById('nav-role').textContent = USER_PROFILE.role;
+            document.getElementById('footer-email-text').textContent = USER_PROFILE.email;
+            document.getElementById('footer-copyright-name').textContent = USER_PROFILE.name;
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Social Links
+            const artstationIds = ['header-artstation', 'mobile-artstation', 'hero-artstation-btn', 'footer-artstation'];
+            const githubIds = ['header-github', 'mobile-github', 'footer-github'];
+            const linkedinIds = ['header-linkedin', 'mobile-linkedin', 'footer-linkedin'];
+
+            artstationIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = USER_PROFILE.socials.artstation;
+            });
+            githubIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = USER_PROFILE.socials.github;
+            });
+            linkedinIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = USER_PROFILE.socials.linkedin;
+            });
+        }
+
+        // Render Portfolio Cards
+        function renderProjects(filterCategory = 'all') {
+            portfolioGrid.innerHTML = '';
+
+            const filtered = filterCategory === 'all'
+                ? portfolioProjects
+                : portfolioProjects.filter(project => project.category === filterCategory);
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'group relative flex flex-col rounded-xl bg-charcoal border border-zinc-800/90 overflow-hidden hover:border-zinc-600 transition-all duration-300 cursor-pointer focus-within:ring-2 focus-within:ring-accent';
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `Inspect project: ${project.title}`);
+
+                // Build software pills (max 3 on card)
+                const softwarePills = project.software.slice(0, 3).map(tool => 
+                    `<span class="px-2 py-0.5 rounded bg-slateDark border border-zinc-800 text-[11px] font-mono text-zinc-400">${tool}</span>`
+                ).join('');
+
+                card.innerHTML = `
+                    <!-- Thumbnail Container -->
+                    <div class="relative aspect-video w-full overflow-hidden bg-obsidian border-b border-zinc-800/80">
+                        <img 
+                            src="${project.thumbnail}" 
+                            alt="${project.title}" 
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='${project.fallbackThumb}'"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
+                        >
+                        <!-- Subtle Top Badges -->
+                        <div class="absolute top-3 left-3 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md border border-zinc-700/70 text-[11px] font-mono text-zinc-200">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <span class="px-2.5 py-1 rounded-md bg-accent text-obsidian font-mono text-[11px] font-semibold shadow-lg">
+                                Inspect Specs ↗
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="flex-1 p-5 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="text-base font-semibold text-zinc-100 group-hover:text-accent transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs text-zinc-400 mt-1.5 line-clamp-2 leading-relaxed">
+                                ${project.subtitle}
+                            </p>
+                        </div>
+
+                        <div class="pt-3 border-t border-zinc-800/70 flex items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${softwarePills}
+                            </div>
+                            <span class="text-[11px] font-mono text-zinc-500 shrink-0">
+                                ${project.polycount.split(' ')[0]}
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                // Click & Keyboard Enter handlers to open modal
+                card.addEventListener('click', () => openProjectModal(project));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openProjectModal(project);
+                    }
+                });
+
+                portfolioGrid.appendChild(card);
+            });
+        }
+
+        // Filter Button Interactivity
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                filterButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-accentMuted', 'text-accent', 'border-accent/40');
+                    b.classList.add('bg-charcoal', 'text-zinc-400', 'border-zinc-800');
+                });
+
+                // Apply active style to clicked pill
+                btn.classList.remove('bg-charcoal', 'text-zinc-400', 'border-zinc-800');
+                btn.classList.add('active', 'bg-accentMuted', 'text-accent', 'border-accent/40');
+
+                const filterValue = btn.getAttribute('data-filter');
+                renderProjects(filterValue);
+            });
+        });
+
+        // Open Project Detail Modal
+        function openProjectModal(project) {
+            document.getElementById('modal-category-badge').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            
+            const modalImg = document.getElementById('modal-image');
+            modalImg.onerror = function() {
+                this.onerror = null;
+                this.src = project.fallbackHighRes;
+            };
+            modalImg.src = project.highResImage;
+            modalImg.alt = project.title;
+
+            document.getElementById('modal-render-note').textContent = project.renderNote;
+            document.getElementById('modal-polycount').textContent = project.polycount;
+            document.getElementById('modal-textures').textContent = project.textureBudget;
+            document.getElementById('modal-texel').textContent = project.texelDensity;
+            document.getElementById('modal-engine').textContent = project.engine;
+            document.getElementById('modal-description').textContent = project.description;
+            document.getElementById('modal-artstation-link').href = project.artstationUrl;
+
+            // Populate Highlights
+            const highlightsList = document.getElementById('modal-highlights');
+            highlightsList.innerHTML = project.highlights.map(item => `
+                <li class="flex items-start gap-2.5">
+                    <span class="text-accent font-mono mt-0.5">▹</span>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            // Populate Software Tags
+            const tagsContainer = document.getElementById('modal-software-tags');
+            tagsContainer.innerHTML = project.software.map(tool => `
+                <span class="px-2.5 py-1 rounded-md bg-slateDark border border-zinc-700/80 text-xs font-mono text-zinc-200">
+                    ${tool}
+                </span>
+            `).join('');
+
+            // Show Modal with smooth transition
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Lock background scroll
+
+            requestAnimationFrame(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95');
+                modalPanel.classList.add('scale-100');
+            });
+        }
+
+        // Close Project Detail Modal
+        function closeProjectModal() {
+            modal.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100');
+            modalPanel.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 200);
+        }
+
+        closeModalBtn.addEventListener('click', closeProjectModal);
+        modalBackdrop.addEventListener('click', closeProjectModal);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // One-Click Copy Email (Iframe-Safe Fallback)
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        const copyBadge = document.getElementById('copy-badge');
+
+        copyEmailBtn.addEventListener('click', () => {
+            const emailText = USER_PROFILE.email;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = emailText;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            try {
+                document.execCommand('copy');
+                copyBadge.textContent = 'COPIED!';
+                copyBadge.classList.remove('bg-zinc-800', 'text-zinc-400');
+                copyBadge.classList.add('bg-emerald-500/20', 'text-emerald-300');
+
+                setTimeout(() => {
+                    copyBadge.textContent = 'COPY';
+                    copyBadge.classList.remove('bg-emerald-500/20', 'text-emerald-300');
+                    copyBadge.classList.add('bg-zinc-800', 'text-zinc-400');
+                }, 2200);
+            } catch (err) {
+                console.error('Failed to copy email:', err);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
+        });
+
+        // Initialize Page
+        applyUserProfile();
+        renderProjects('all');
+    </script>
+</body>
+</html>
